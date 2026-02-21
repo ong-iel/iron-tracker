@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>💪 My Iron Recovery Journey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            padding-bottom: 80px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .header .date {
+            color: #888;
+            font-size: 16px;
+        }
+
+        .header .streak {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .time-block {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+        }
+
+        .time-block.morning {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .time-block.afternoon {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .time-block.evening {
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+        }
+
+        .time-block.bedtime {
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+        }
+
+        .time-label {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .supplement-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .supplement-item:hover {
+            background: rgba(255,255,255,0.9);
+            transform: translateX(5px);
+        }
+
+        .supplement-item.checked {
+            background: rgba(134, 239, 172, 0.5);
+        }
+
+        .checkbox {
+            width: 30px;
+            height: 30px;
+            border: 3px solid #667eea;
+            border-radius: 8px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .supplement-item.checked .checkbox {
+            background: #667eea;
+            border-color: #667eea;
+        }
+
+        .checkmark {
+            color: white;
+            font-size: 20px;
+            display: none;
+        }
+
+        .supplement-item.checked .checkmark {
+            display: block;
+            animation: pop 0.3s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .supplement-text {
+            font-size: 16px;
+            color: #333;
+            flex-grow: 1;
+        }
+
+        .supplement-critical {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .symptom-tracker {
+            margin-top: 20px;
+        }
+
+        .symptom-item {
+            margin-bottom: 20px;
+        }
+
+        .symptom-label {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .rating-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .rating-btn {
+            width: 45px;
+            height: 45px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .rating-btn:hover {
+            border-color: #667eea;
+            transform: scale(1.1);
+        }
+
+        .rating-btn.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+            color: white;
+        }
+
+        .yes-no-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .yes-no-btn {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .yes-no-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .yes-no-btn.yes.selected {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            border-color: #84fab0;
+            color: white;
+        }
+
+        .yes-no-btn.no.selected {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-color: #f093fb;
+            color: white;
+        }
+
+        .progress-section {
+            margin-top: 20px;
+        }
+
+        .progress-item {
+            margin-bottom: 15px;
+        }
+
+        .progress-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .chart-container {
+            margin-top: 20px;
+            height: 200px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .save-btn:active {
+            transform: translateY(0);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 15px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .celebration {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 100px;
+            animation: celebrate 1s ease;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes celebrate {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+        }
+
+        .mini-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            height: 80px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .mini-bar {
+            flex: 1;
+            background: linear-gradient(to top, #667eea, #764ba2);
+            border-radius: 4px;
+            min-height: 5px;
+            transition: height 0.3s ease;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💪 My Iron Recovery Journey</h1>
+            <div class="date" id="currentDate"></div>
+            <div class="streak" id="streakDisplay">🔥 Day 1 of recovery!</div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('today')">📋 Today</button>
+            <button class="nav-tab" onclick="showTab('symptoms')">💚 Symptoms</button>
+            <button class="nav-tab" onclick="showTab('progress')">📊 Progress</button>
+        </div>
+
+        <!-- TODAY TAB -->
+        <div id="today" class="tab-content active">
+            <div class="card">
+                <div class="card-title">☀️ Today's Schedule</div>
+
+                <div class="time-block morning">
+                    <div class="time-label">🌅 UPON WAKING (7:00 AM)</div>
+                    <div class="supplement-item" data-id="thyroid">
+                        <div class="checkbox"><span class="checkmark">✓</span></div>
+                        <div class="supplement-text supplement-critical">Thyroid medication (water only)</div>
+                    </div>
+                </div>
+
+                <div class="time-block morning">
+                    <div class="time-label">☕ COFFEE WINDOW (7:30-9:00 AM)</div>
+                    <div class="supplement-item" data-id="coffee">
+                        <div class="checkbox"><span class="checkmark">✓</span></div>
+                        <div class="supplement-text">Coffee + Breakfast</div>
+                    </div>
+                    <div style="padding: 10px; margin-top: 5px; background: rgba(255,255,255,0.5); border-radius: 8px; font-size: 14px; color: #cc0000;">
+                        ⚠️ <strong>STOP by 9:00 AM sharp!</strong> No coffee after this time.
+                    </div>
+                </div>
+
+                <div class="time-block morning">
+                    <div class="time-label">💊 LATE MORNING (11:00 AM)</div>
+                    <div style="padding: 8px; margin-bottom: 10px; background: rgba(255,255,255,0.5); border-radius: 8px; font-size: 13px;">
+                        2 hours after coffee stopped
+                    </div>
+                    <div class="supplement-item" data-id="iron1">
+                        <div class="checkbox"><span class="checkmark">✓</span></div>
+                        <div class="supplement-text supplement-critical">Iron 150mg (Dose #1)</div>
+                    </div>
+                    <div class="supplement-item" data-id="copper1">
+                        <div class="checkbox"><span class="checkmark">✓</span></div>
+                        <div class="supplement-text supplement-critical">Copper 3mg</div>
+                    </div>
+                    <div class="supplement-item" data-id="vitc1">
+                        <div class="checkbox"><span class="checkmark">✓</span></div>
+                        <div class="supplement-text">Vitamin C 1500mg</div>
+                    </div>
+                </div>
+
+                <div class="time-block afternoon">
+                    <div class="time-label">🌤️ AFTERNOON (3:00-4:00 PM)</div>
+                    <div style="padding: 8px; margin-bottom: 10px; background: rgba(255,255,255,0.5); border-radius: 8px; font-size: 13px;">
+                        4+ hours after morning iron
+                    </div>
+                    <div class="supplement-item" data-id="iron2">
+                        <div class="checkbox"><span class="checkmark">✓</span></div>
+                        <div class="supplement-text supplement-critical">Iron 150mg (Dose #2)</div>
+                    </div>
+                    <div class="supplement-item" data-id="copper2">
+                        <div class="checkbox"><span class="checkmark">✓</span></div>
+                        <div class="supplement-text supplement-critical">Copper 3mg</div>
+                    </div>
+                    <div class="supplement-item" data-id="vitc2">
+                        <div class="checkbox"><span class="checkmark">✓</span></div>
+                        <div class="supplement-text">Vitamin C 1500mg</div>
+                    </div>
+                </div>
+
+                <div class="time-block evening">
+                    <div class="time-label">🌆 DINNER (~7:30 PM)</div>
+                    <div class="supplement-item" data-id="oxbile">
+                        <div class="checkbox"><span class="checkmark">✓</span></div>
+                        <div class="supplement-text">Ox Bile 2 caps (or Colebil)</div>
+                    </div>
+                    <div class="supplement-item" data-id="vita">
+                        <div class="checkbox"><span class="checkmark">✓</span></div>
+                        <div class="supplement-text supplement-critical">Vitamin A 25,000 IU</div>
+                    </div>
+                    <div class="supplement-item" data-id="folate">
+                        <div class="checkbox"><span class="checkmark">✓</span></div>
+                        <div class="supplement-text supplement-critical">Methylfolate 1,333mcg</div>
+                    </div>
+                    <div class="supplement-item" data-id="b12">
+                        <div class="checkbox"><span class="checkmark">✓</span></div>
+                        <div class="supplement-text supplement-critical">B12 5000mcg (under tongue)</div>
+                    </div>
+                    <div class="supplement-item" data-id="d3k2">
+                        <div class="checkbox"><span class="checkmark">✓</span></div>
+                        <div class="supplement-text">Vitamin D3K2 - 4 drops</div>
+                    </div>
+                    <div class="supplement-item" data-id="bcomplex">
+                        <div class="checkbox"><span class="checkmark">✓</span></div>
+                        <div class="supplement-text">B Complex</div>
+                    </div>
+                    <div class="supplement-item" data-id="primrose">
+                        <div class="checkbox"><span class="checkmark">✓</span></div>
+                        <div class="supplement-text">Evening Primrose + Vit E</div>
+                    </div>
+                    <div class="supplement-item" data-id="selenium">
+                        <div class="checkbox"><span class="checkmark">✓</span></div>
+                        <div class="supplement-text">Selenium & Zinc</div>
+                    </div>
+                </div>
+
+                <div class="time-block bedtime">
+                    <div class="time-label">🌙 BEDTIME</div>
+                    <div class="supplement-item" data-id="magnesium">
+                        <div class="checkbox"><span class="checkmark">✓</span></div>
+                        <div class="supplement-text supplement-critical">Magnesium 1500mg</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SYMPTOMS TAB -->
+        <div id="symptoms" class="tab-content">
+            <div class="card">
+                <div class="card-title">💚 How I Feel Today</div>
+                
+                <div class="symptom-tracker">
+                    <div class="symptom-item">
+                        <div class="symptom-label">Morning swelling/painful fingers (1=none, 10=severe)</div>
+                        <div class="rating-buttons" id="swelling-rating">
+                            <button class="rating-btn" data-value="1">1</button>
+                            <button class="rating-btn" data-value="2">2</button>
+                            <button class="rating-btn" data-value="3">3</button>
+                            <button class="rating-btn" data-value="4">4</button>
+                            <button class="rating-btn" data-value="5">5</button>
+                            <button class="rating-btn" data-value="6">6</button>
+                            <button class="rating-btn" data-value="7">7</button>
+                            <button class="rating-btn" data-value="8">8</button>
+                            <button class="rating-btn" data-value="9">9</button>
+                            <button class="rating-btn" data-value="10">10</button>
+                        </div>
+                    </div>
+
+                    <div class="symptom-item">
+                        <div class="symptom-label">Stomach bloating (1=none, 10=severe)</div>
+                        <div class="rating-buttons" id="bloating-rating">
+                            <button class="rating-btn" data-value="1">1</button>
+                            <button class="rating-btn" data-value="2">2</button>
+                            <button class="rating-btn" data-value="3">3</button>
+                            <button class="rating-btn" data-value="4">4</button>
+                            <button class="rating-btn" data-value="5">5</button>
+                            <button class="rating-btn" data-value="6">6</button>
+                            <button class="rating-btn" data-value="7">7</button>
+                            <button class="rating-btn" data-value="8">8</button>
+                            <button class="rating-btn" data-value="9">9</button>
+                            <button class="rating-btn" data-value="10">10</button>
+                        </div>
+                    </div>
+
+                    <div class="symptom-item">
+                        <div class="symptom-label">Energy level (1=exhausted, 10=energized)</div>
+                        <div class="rating-buttons" id="energy-rating">
+                            <button class="rating-btn" data-value="1">1</button>
+                            <button class="rating-btn" data-value="2">2</button>
+                            <button class="rating-btn" data-value="3">3</button>
+                            <button class="rating-btn" data-value="4">4</button>
+                            <button class="rating-btn" data-value="5">5</button>
+                            <button class="rating-btn" data-value="6">6</button>
+                            <button class="rating-btn" data-value="7">7</button>
+                            <button class="rating-btn" data-value="8">8</button>
+                            <button class="rating-btn" data-value="9">9</button>
+                            <button class="rating-btn" data-value="10">10</button>
+                        </div>
+                    </div>
+
+                    <div class="symptom-item">
+                        <div class="symptom-label">Bowel movement today?</div>
+                        <div class="yes-no-buttons">
+                            <button class="yes-no-btn yes" data-symptom="bowel" data-value="yes">✓ Yes</button>
+                            <button class="yes-no-btn no" data-symptom="bowel" data-value="no">✗ No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🍽️ What I Ate Today</div>
+                
+                <div class="symptom-tracker">
+                    <div class="symptom-item">
+                        <div class="symptom-label">First meal time</div>
+                        <div class="rating-buttons" style="flex-wrap: wrap;">
+                            <button class="rating-btn" style="width: auto; padding: 10px 15px;" data-meal-time="skip">Skip</button>
+                            <button class="rating-btn" style="width: auto; padding: 10px 15px;" data-meal-time="morning">Morning</button>
+                            <button class="rating-btn" style="width: auto; padding: 10px 15px;" data-meal-time="2-3pm">2-3pm</button>
+                            <button class="rating-btn" style="width: auto; padding: 10px 15px;" data-meal-time="6-7pm">6-7pm</button>
+                            <button class="rating-btn" style="width: auto; padding: 10px 15px;" data-meal-time="later">Later</button>
+                        </div>
+                    </div>
+
+                    <div class="symptom-item">
+                        <div class="symptom-label">Common foods (tap all that apply)</div>
+                        <div class="rating-buttons" style="flex-wrap: wrap;">
+                            <button class="rating-btn food-tag" style="width: auto; padding: 10px 15px;" data-food="soup">🥣 Soup</button>
+                            <button class="rating-btn food-tag" style="width: auto; padding: 10px 15px;" data-food="eggs">🥚 Eggs</button>
+                            <button class="rating-btn food-tag" style="width: auto; padding: 10px 15px;" data-food="oranges">🍊 Oranges</button>
+                            <button class="rating-btn food-tag" style="width: auto; padding: 10px 15px;" data-food="slanina">🥓 Slănină</button>
+                            <button class="rating-btn food-tag" style="width: auto; padding: 10px 15px;" data-food="cheese">🧀 Cheese</button>
+                            <button class="rating-btn food-tag" style="width: auto; padding: 10px 15px;" data-food="protein">🍗 Protein</button>
+                        </div>
+                        <input type="text" id="other-foods" placeholder="+ Other foods..." style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; margin-top: 10px; font-size: 16px;">
+                    </div>
+
+                    <div class="symptom-item">
+                        <div class="symptom-label">⚠️ Trigger foods (tap if you had these)</div>
+                        <div class="rating-buttons" style="flex-wrap: wrap;">
+                            <button class="rating-btn food-tag trigger" style="width: auto; padding: 10px 15px;" data-trigger="rice">🍚 Rice</button>
+                            <button class="rating-btn food-tag trigger" style="width: auto; padding: 10px 15px;" data-trigger="potatoes">🥔 Potatoes</button>
+                            <button class="rating-btn food-tag trigger" style="width: auto; padding: 10px 15px;" data-trigger="gluten">🍞 Gluten</button>
+                            <button class="rating-btn food-tag trigger" style="width: auto; padding: 10px 15px;" data-trigger="dairy">🥛 Dairy</button>
+                        </div>
+                        <input type="text" id="other-triggers" placeholder="+ Other trigger foods..." style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; margin-top: 10px; font-size: 16px;">
+                    </div>
+
+                    <div class="symptom-item">
+                        <div class="symptom-label">💧 Water intake</div>
+                        <div class="rating-buttons">
+                            <button class="rating-btn" style="width: auto; padding: 10px 15px;" data-water="low">Low</button>
+                            <button class="rating-btn" style="width: auto; padding: 10px 15px;" data-water="medium">Medium</button>
+                            <button class="rating-btn" style="width: auto; padding: 10px 15px;" data-water="good">Good</button>
+                            <button class="rating-btn" style="width: auto; padding: 10px 15px;" data-water="great">Great</button>
+                        </div>
+                    </div>
+
+                    <div class="symptom-item">
+                        <div class="symptom-label">☕ Coffee? (be honest!)</div>
+                        <div class="yes-no-buttons">
+                            <button class="yes-no-btn yes" data-symptom="coffee" data-value="no">✓ No coffee</button>
+                            <button class="yes-no-btn no" data-symptom="coffee" data-value="yes">☕ Had coffee</button>
+                        </div>
+                    </div>
+
+                    <div class="symptom-item">
+                        <div class="symptom-label">💭 Today's notes (optional)</div>
+                        <textarea id="daily-notes" placeholder="Any context that might matter... (e.g., 'period started', 'slept badly', 'ate at restaurant', 'forgot iron until 4pm')" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 16px; min-height: 80px; font-family: inherit;"></textarea>
+                    </div>
+                </div>
+
+                <button class="save-btn" onclick="saveSymptoms()">💾 Save Today's Data</button>
+            </div>
+        </div>
+
+        <!-- PROGRESS TAB -->
+        <div id="progress" class="tab-content">
+            <div class="card">
+                <div class="card-title">📊 Your Progress</div>
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-number" id="totalDays">0</div>
+                        <div class="stat-label">Days on Protocol</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="completionRate">0%</div>
+                        <div class="stat-label">Completion Rate</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="avgEnergy">-</div>
+                        <div class="stat-label">Avg Energy</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="bowelStreak">0</div>
+                        <div class="stat-label">BM Streak</div>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <h3 style="margin: 20px 0 15px 0;">📈 Last 7 Days Trends</h3>
+                    
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Morning Swelling</span>
+                            <span id="swelling-trend">-</span>
+                        </div>
+                        <div class="mini-chart" id="swelling-chart"></div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Bloating</span>
+                            <span id="bloating-trend">-</span>
+                        </div>
+                        <div class="mini-chart" id="bloating-chart"></div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Energy Level</span>
+                            <span id="energy-trend">-</span>
+                        </div>
+                        <div class="mini-chart" id="energy-chart"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" id="food-insights-card" style="display: none;">
+                <div class="card-title">🍽️ Food Pattern Insights</div>
+                <div id="food-insights" style="line-height: 1.8;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize data structure
+        let data = {
+            startDate: new Date().toISOString().split('T')[0],
+            dailyLogs: {}
+        };
+
+        // Load saved data
+        function loadData() {
+            const saved = localStorage.getItem('ironRecoveryData');
+            if (saved) {
+                data = JSON.parse(saved);
+            }
+        }
+
+        // Save data
+        function saveData() {
+            localStorage.setItem('ironRecoveryData', JSON.stringify(data));
+        }
+
+        // Get today's date key
+        function getTodayKey() {
+            return new Date().toISOString().split('T')[0];
+        }
+
+        // Initialize today's log if doesn't exist
+        function initTodayLog() {
+            const today = getTodayKey();
+            if (!data.dailyLogs[today]) {
+                data.dailyLogs[today] = {
+                    supplements: {},
+                    symptoms: {}
+                };
+            }
+            return data.dailyLogs[today];
+        }
+
+        // Update date display
+        function updateDateDisplay() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', options);
+            
+            // Calculate days on protocol
+            const startDate = new Date(data.startDate);
+            const today = new Date();
+            const daysDiff = Math.floor((today - startDate) / (1000 * 60 * 60 * 24)) + 1;
+            document.getElementById('streakDisplay').textContent = `🔥 Day ${daysDiff} of recovery!`;
+        }
+
+        // Setup supplement checkboxes
+        function setupSupplements() {
+            const todayLog = initTodayLog();
+            const items = document.querySelectorAll('.supplement-item');
+            
+            items.forEach(item => {
+                const id = item.getAttribute('data-id');
+                
+                // Restore checked state
+                if (todayLog.supplements[id]) {
+                    item.classList.add('checked');
+                }
+                
+                // Add click handler
+                item.addEventListener('click', function() {
+                    this.classList.toggle('checked');
+                    todayLog.supplements[id] = this.classList.contains('checked');
+                    saveData();
+                    
+                    // Celebration effect
+                    if (this.classList.contains('checked')) {
+                        showCelebration();
+                    }
+                    
+                    updateProgress();
+                });
+            });
+        }
+
+        // Setup symptom ratings
+        function setupSymptoms() {
+            const todayLog = initTodayLog();
+            
+            // Rating buttons
+            document.querySelectorAll('.rating-buttons').forEach(container => {
+                const symptomType = container.id.replace('-rating', '');
+                
+                container.querySelectorAll('.rating-btn').forEach(btn => {
+                    const value = parseInt(btn.getAttribute('data-value'));
+                    
+                    // Restore selected state
+                    if (todayLog.symptoms[symptomType] === value) {
+                        btn.classList.add('selected');
+                    }
+                    
+                    btn.addEventListener('click', function() {
+                        // Clear other selections
+                        container.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('selected'));
+                        this.classList.add('selected');
+                        todayLog.symptoms[symptomType] = value;
+                        saveData();
+                        updateProgress();
+                    });
+                });
+            });
+            
+            // Yes/No buttons
+            document.querySelectorAll('.yes-no-btn').forEach(btn => {
+                const symptom = btn.getAttribute('data-symptom');
+                const value = btn.getAttribute('data-value');
+                
+                // Restore selected state
+                if (todayLog.symptoms[symptom] === value) {
+                    btn.classList.add('selected');
+                }
+                
+                btn.addEventListener('click', function() {
+                    const container = this.parentElement;
+                    container.querySelectorAll('.yes-no-btn').forEach(b => b.classList.remove('selected'));
+                    this.classList.add('selected');
+                    todayLog.symptoms[symptom] = value;
+                    saveData();
+                    updateProgress();
+                });
+            });
+
+            // Meal time buttons
+            document.querySelectorAll('[data-meal-time]').forEach(btn => {
+                const mealTime = btn.getAttribute('data-meal-time');
+                
+                if (todayLog.mealTime === mealTime) {
+                    btn.classList.add('selected');
+                }
+                
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('[data-meal-time]').forEach(b => b.classList.remove('selected'));
+                    this.classList.add('selected');
+                    todayLog.mealTime = mealTime;
+                    saveData();
+                });
+            });
+
+            // Food tags (multi-select)
+            document.querySelectorAll('.food-tag:not(.trigger)').forEach(btn => {
+                const food = btn.getAttribute('data-food');
+                
+                if (!todayLog.foods) todayLog.foods = [];
+                if (todayLog.foods.includes(food)) {
+                    btn.classList.add('selected');
+                }
+                
+                btn.addEventListener('click', function() {
+                    if (!todayLog.foods) todayLog.foods = [];
+                    
+                    if (this.classList.contains('selected')) {
+                        this.classList.remove('selected');
+                        todayLog.foods = todayLog.foods.filter(f => f !== food);
+                    } else {
+                        this.classList.add('selected');
+                        todayLog.foods.push(food);
+                    }
+                    saveData();
+                });
+            });
+
+            // Trigger food tags (multi-select)
+            document.querySelectorAll('.food-tag.trigger').forEach(btn => {
+                const trigger = btn.getAttribute('data-trigger');
+                
+                if (!todayLog.triggers) todayLog.triggers = [];
+                if (todayLog.triggers.includes(trigger)) {
+                    btn.classList.add('selected');
+                }
+                
+                btn.addEventListener('click', function() {
+                    if (!todayLog.triggers) todayLog.triggers = [];
+                    
+                    if (this.classList.contains('selected')) {
+                        this.classList.remove('selected');
+                        todayLog.triggers = todayLog.triggers.filter(t => t !== trigger);
+                    } else {
+                        this.classList.add('selected');
+                        todayLog.triggers.push(trigger);
+                    }
+                    saveData();
+                });
+            });
+
+            // Water buttons
+            document.querySelectorAll('[data-water]').forEach(btn => {
+                const water = btn.getAttribute('data-water');
+                
+                if (todayLog.water === water) {
+                    btn.classList.add('selected');
+                }
+                
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('[data-water]').forEach(b => b.classList.remove('selected'));
+                    this.classList.add('selected');
+                    todayLog.water = water;
+                    saveData();
+                });
+            });
+
+            // Text inputs
+            const otherFoodsInput = document.getElementById('other-foods');
+            const otherTriggersInput = document.getElementById('other-triggers');
+            const notesInput = document.getElementById('daily-notes');
+
+            if (todayLog.otherFoods) otherFoodsInput.value = todayLog.otherFoods;
+            if (todayLog.otherTriggers) otherTriggersInput.value = todayLog.otherTriggers;
+            if (todayLog.notes) notesInput.value = todayLog.notes;
+
+            otherFoodsInput.addEventListener('input', function() {
+                todayLog.otherFoods = this.value;
+                saveData();
+            });
+
+            otherTriggersInput.addEventListener('input', function() {
+                todayLog.otherTriggers = this.value;
+                saveData();
+            });
+
+            notesInput.addEventListener('input', function() {
+                todayLog.notes = this.value;
+                saveData();
+            });
+        }
+
+        // Show celebration
+        function showCelebration() {
+            const emojis = ['✨', '🎉', '💚', '💪', '🌟', '⭐'];
+            const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            const cel = document.createElement('div');
+            cel.className = 'celebration';
+            cel.textContent = emoji;
+            document.body.appendChild(cel);
+            
+            setTimeout(() => cel.remove(), 1000);
+        }
+
+        // Save symptoms
+        function saveSymptoms() {
+            saveData();
+            showCelebration();
+            alert('✅ Today\'s data saved!');
+            updateProgress();
+        }
+
+        // Update progress stats
+        function updateProgress() {
+            const logs = Object.values(data.dailyLogs);
+            const startDate = new Date(data.startDate);
+            const today = new Date();
+            const totalDays = Math.floor((today - startDate) / (1000 * 60 * 60 * 24)) + 1;
+            
+            document.getElementById('totalDays').textContent = totalDays;
+            
+            // Calculate completion rate
+            let totalChecks = 0;
+            let completedChecks = 0;
+            logs.forEach(log => {
+                const supps = Object.values(log.supplements);
+                totalChecks += 17; // Total number of supplement items
+                completedChecks += supps.filter(v => v).length;
+            });
+            const completionRate = logs.length > 0 ? Math.round((completedChecks / totalChecks) * 100) : 0;
+            document.getElementById('completionRate').textContent = completionRate + '%';
+            
+            // Average energy
+            const energyLogs = logs.filter(l => l.symptoms.energy).map(l => l.symptoms.energy);
+            const avgEnergy = energyLogs.length > 0 ? (energyLogs.reduce((a,b) => a+b, 0) / energyLogs.length).toFixed(1) : '-';
+            document.getElementById('avgEnergy').textContent = avgEnergy;
+            
+            // Bowel movement streak
+            let bowelStreak = 0;
+            const sortedDates = Object.keys(data.dailyLogs).sort().reverse();
+            for (const date of sortedDates) {
+                if (data.dailyLogs[date].symptoms.bowel === 'yes') {
+                    bowelStreak++;
+                } else {
+                    break;
+                }
+            }
+            document.getElementById('bowelStreak').textContent = bowelStreak;
+            
+            // Update charts
+            updateCharts();
+            
+            // Update food insights
+            updateFoodInsights();
+        }
+
+        // Analyze food correlations
+        function updateFoodInsights() {
+            const logs = Object.entries(data.dailyLogs);
+            
+            if (logs.length < 3) {
+                return; // Need at least 3 days of data
+            }
+
+            const insights = [];
+            const insightsCard = document.getElementById('food-insights-card');
+            const insightsDiv = document.getElementById('food-insights');
+
+            // Analyze trigger foods vs bloating
+            const riceDays = logs.filter(([_, log]) => log.triggers && log.triggers.includes('rice'));
+            if (riceDays.length >= 2) {
+                const riceBloat = riceDays.filter(([_, log]) => log.symptoms.bloating >= 7).length;
+                const ricePercent = Math.round((riceBloat / riceDays.length) * 100);
+                if (ricePercent > 60) {
+                    insights.push(`🍚 <strong>Rice alert:</strong> ${ricePercent}% of rice days had bloating 7+`);
+                }
+            }
+
+            const potatoDays = logs.filter(([_, log]) => log.triggers && log.triggers.includes('potatoes'));
+            if (potatoDays.length >= 2) {
+                const potatoBloat = potatoDays.filter(([_, log]) => log.symptoms.bloating >= 7).length;
+                const potatoPercent = Math.round((potatoBloat / potatoDays.length) * 100);
+                if (potatoPercent > 60) {
+                    insights.push(`🥔 <strong>Potato alert:</strong> ${potatoPercent}% of potato days had bloating 7+`);
+                }
+            }
+
+            // Analyze good foods vs energy/BM
+            const eggDays = logs.filter(([_, log]) => log.foods && log.foods.includes('eggs'));
+            if (eggDays.length >= 2) {
+                const eggEnergy = eggDays.filter(([_, log]) => log.symptoms.energy >= 7).length;
+                const eggBM = eggDays.filter(([_, log]) => log.symptoms.bowel === 'yes').length;
+                if (eggEnergy / eggDays.length > 0.6) {
+                    insights.push(`🥚 <strong>Eggs boost energy:</strong> ${Math.round((eggEnergy / eggDays.length) * 100)}% of egg days = energy 7+`);
+                }
+                if (eggBM / eggDays.length > 0.7) {
+                    insights.push(`🥚 <strong>Eggs help digestion:</strong> ${Math.round((eggBM / eggDays.length) * 100)}% of egg days = BM`);
+                }
+            }
+
+            // Meal timing insights
+            const earlyMeals = logs.filter(([_, log]) => log.mealTime === '2-3pm' || log.mealTime === 'morning');
+            const lateMeals = logs.filter(([_, log]) => log.mealTime === '6-7pm' || log.mealTime === 'later');
+            
+            if (earlyMeals.length >= 2 && lateMeals.length >= 2) {
+                const earlyBM = earlyMeals.filter(([_, log]) => log.symptoms.bowel === 'yes').length / earlyMeals.length;
+                const lateBM = lateMeals.filter(([_, log]) => log.symptoms.bowel === 'yes').length / lateMeals.length;
+                
+                if (earlyBM - lateBM > 0.3) {
+                    insights.push(`⏰ <strong>Eating earlier helps:</strong> ${Math.round(earlyBM * 100)}% BM rate vs ${Math.round(lateBM * 100)}% when eating late`);
+                }
+
+                const earlySwelling = earlyMeals.reduce((sum, [_, log]) => sum + (log.symptoms.swelling || 0), 0) / earlyMeals.length;
+                const lateSwelling = lateMeals.reduce((sum, [_, log]) => sum + (log.symptoms.swelling || 0), 0) / lateMeals.length;
+                
+                if (lateSwelling - earlySwelling > 2) {
+                    insights.push(`⏰ <strong>Late meals → more swelling:</strong> Avg ${lateSwelling.toFixed(1)} vs ${earlySwelling.toFixed(1)} for early meals`);
+                }
+            }
+
+            // Coffee correlation
+            const coffeeDays = logs.filter(([_, log]) => log.symptoms.coffee === 'yes');
+            if (coffeeDays.length >= 1) {
+                insights.push(`☕ <strong>Coffee days:</strong> ${coffeeDays.length} (tracking your progress!)`);
+            }
+
+            // Water correlation
+            const goodWaterDays = logs.filter(([_, log]) => log.water === 'good' || log.water === 'great');
+            if (goodWaterDays.length >= 2) {
+                const goodWaterBM = goodWaterDays.filter(([_, log]) => log.symptoms.bowel === 'yes').length;
+                const goodWaterPercent = Math.round((goodWaterBM / goodWaterDays.length) * 100);
+                if (goodWaterPercent > 70) {
+                    insights.push(`💧 <strong>Hydration helps:</strong> ${goodWaterPercent}% of well-hydrated days had BM`);
+                }
+            }
+
+            // Display insights
+            if (insights.length > 0) {
+                insightsDiv.innerHTML = insights.map(i => `<div style="padding: 10px; margin: 10px 0; background: #f0f9ff; border-left: 4px solid #667eea; border-radius: 8px;">${i}</div>`).join('');
+                insightsCard.style.display = 'block';
+            } else {
+                insightsCard.style.display = 'none';
+            }
+        }
+
+        // Update charts
+        function updateCharts() {
+            const last7Days = Object.keys(data.dailyLogs).sort().slice(-7);
+            
+            updateChart('swelling', last7Days);
+            updateChart('bloating', last7Days);
+            updateChart('energy', last7Days);
+        }
+
+        function updateChart(type, dates) {
+            const container = document.getElementById(`${type}-chart`);
+            const trendEl = document.getElementById(`${type}-trend`);
+            
+            container.innerHTML = '';
+            
+            const values = dates.map(date => data.dailyLogs[date].symptoms[type] || 0);
+            const maxVal = Math.max(...values, 10);
+            
+            values.forEach(val => {
+                const bar = document.createElement('div');
+                bar.className = 'mini-bar';
+                bar.style.height = `${(val / maxVal) * 100}%`;
+                container.appendChild(bar);
+            });
+            
+            // Calculate trend
+            if (values.length >= 2) {
+                const first = values[0];
+                const last = values[values.length - 1];
+                const diff = type === 'energy' ? last - first : first - last; // Energy: higher is better
+                
+                if (diff > 0) {
+                    trendEl.textContent = '📈 Improving!';
+                    trendEl.style.color = '#10b981';
+                } else if (diff < 0) {
+                    trendEl.textContent = '📉 Watch it';
+                    trendEl.style.color = '#ef4444';
+                } else {
+                    trendEl.textContent = '➡️ Stable';
+                    trendEl.style.color = '#6b7280';
+                }
+            }
+        }
+
+        // Tab switching
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (tabName === 'progress') {
+                updateProgress();
+            }
+        }
+
+        // Initialize app
+        loadData();
+        updateDateDisplay();
+        setupSupplements();
+        setupSymptoms();
+        updateProgress();
+        
+        // Auto-save periodically
+        setInterval(saveData, 30000); // Save every 30 seconds
+    </script>
+</body>
+</html>
